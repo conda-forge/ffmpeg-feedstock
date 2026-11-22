@@ -32,8 +32,6 @@ source:
     # needed for qtwebengine
     - patches/0005-Chromium-patches-for-qtwebengine.patch
 
-    # hmaarrfk -- not sure why i need this one. need to report upstream
-    - patches/0006-Use-forward-lahs-on-windows.patch
     - patches/0007-dnn_backend_openvino-use-int64_t-for-ov_shape_t-dims.patch
     # https://github.com/FFmpeg/FFmpeg/commit/d6350137979f6b2ed93e3392f985c99320bde024
     - patches/0008-avutil-hwcontext_vulkan-fix-build-with-Vulkan-Headers.patch
