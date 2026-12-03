@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mark Harfouche <mark.harfouche@gmail.com>
+Date: Thu, 3 Dec 2026 15:16:07 -0500
+Subject: [PATCH] dnn_backend_openvino: use int64_t for ov_shape_t dims
+
+ov_shape_t.dims is int64_t*. Storing it in a size_t* is an
+incompatible pointer type where int64_t is long long (macOS arm64),
+which clang 22 rejects by default. The input path already uses int64_t*.
+---
+ libavfilter/dnn/dnn_backend_openvino.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/libavfilter/dnn/dnn_backend_openvino.c b/libavfilter/dnn/dnn_backend_openvino.c
+index 7ec3bb1..105b2f0 100644
+--- a/libavfilter/dnn/dnn_backend_openvino.c
++++ b/libavfilter/dnn/dnn_backend_openvino.c
+@@ -341,7 +341,7 @@ static void infer_completion_callback(void *args)
+     DNNData *outputs;
+     DnnContext *ctx = ov_model->ctx;
+ #if HAVE_OPENVINO2
+-    size_t* dims;
++    int64_t* dims;
+     ov_status_e status;
+     ov_tensor_t *output_tensor;
+     ov_shape_t output_shape = {0};
+-- 
+2.56.1
+
