@@ -36,7 +36,7 @@ source:
     - patches/0006-Use-forward-lahs-on-windows.patch
     - patches/0007-dnn_backend_openvino-use-int64_t-for-ov_shape_t-dims.patch
 
-{% set build = 1 %}
+{% set build = 2 %}
 {% set build = build | int + build_number_increment | int %}
 {% if license_family == 'gpl' %}
     {% set build = build + 100 %}
@@ -58,7 +58,7 @@ requirements:
     - {{ compiler("cxx") }}
     - {{ stdlib("c") }}
     # clangxx is required for support of the nvidia encoders and decoders
-    - clangxx                # [linux64 or win]
+    - clangxx                # [linux64 or aarch64 or win]
     - autotools_clang_conda  # [win]
     - pkg-config
     - libtool  # [not win]
@@ -203,6 +203,7 @@ test:
     {% for nvcodec in nvcodecs %}
     - ffmpeg -hide_banner -codecs | {{ grep }} "{{ nvcodec }}"  # [ffnvcodec_headers != "None"]
     {% endfor %}
+    - ffmpeg -hide_banner -filters | {{ grep }} "scale_cuda"  # [ffnvcodec_headers != "None"]
     {% set qsv_codecs = [
         "h264_qsv",
         "hevc_qsv",
