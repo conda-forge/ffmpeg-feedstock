@@ -36,7 +36,7 @@ source:
     - patches/0006-Use-forward-lahs-on-windows.patch
     - patches/0007-dnn_backend_openvino-use-int64_t-for-ov_shape_t-dims.patch
 
-{% set build = 2 %}
+{% set build = 3 %}
 {% set build = build | int + build_number_increment | int %}
 {% if license_family == 'gpl' %}
     {% set build = build + 100 %}
