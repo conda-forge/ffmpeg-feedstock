@@ -73,7 +73,7 @@ pulseaudio_client:
 sdl2:
 - '2'
 shaderc:
-- '2026.4'
+- '2026.5'
 svt_av1:
 - 4.3.0
 target_platform:
