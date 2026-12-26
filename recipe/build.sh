@@ -184,6 +184,7 @@ fi
         --enable-libdav1d \
         ${extra_args} \
         --enable-libmp3lame \
+        --enable-libsnappy \
         --enable-libaom \
         --enable-libsvtav1 \
         --enable-libxml2 \

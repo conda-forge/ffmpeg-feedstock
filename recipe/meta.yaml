@@ -38,7 +38,7 @@ source:
     # https://github.com/FFmpeg/FFmpeg/commit/d6350137979f6b2ed93e3392f985c99320bde024
     - patches/0008-avutil-hwcontext_vulkan-fix-build-with-Vulkan-Headers.patch
 
-{% set build = 3 %}
+{% set build = 4 %}
 {% set build = build | int + build_number_increment | int %}
 {% if license_family == 'gpl' %}
     {% set build = build + 100 %}
@@ -99,6 +99,7 @@ requirements:
     - ffnvcodec-headers  {{ ffnvcodec_headers }}  # [ffnvcodec_headers != "None"]
     - libopus
     - lame
+    - snappy
     - libass             # [not win]
     # OpenVINO discontinued macOS x86 support as of the 2026.1 release, so
     # libopenvino is no longer available for osx-64.
@@ -144,6 +145,7 @@ test:
     - ffmpeg -hide_banner -codecs | {{ grep }} "vaapi"            # [linux64]
     - ffmpeg -hide_banner -codecs | {{ grep }} "libaom"
     - ffmpeg -hide_banner -codecs | {{ grep }} "libsvtav1"
+    - ffmpeg -hide_banner -encoders | {{ grep }} "hap"
     # Verify ffplay is available
     - ffplay -version
     # Verify dynamic libraries on all systems
