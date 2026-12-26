@@ -76,6 +76,8 @@ sdl2:
 - '2'
 shaderc:
 - '2026.5'
+snappy:
+- '1.3'
 svt_av1:
 - 4.3.0
 target_platform:
