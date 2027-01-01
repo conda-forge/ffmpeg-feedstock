@@ -16,6 +16,13 @@ if [[ -z "${target_platform:-}" && -n "${TARGET_PLATFORM:-}" ]]; then
   target_platform="${TARGET_PLATFORM}"
 fi
 
+# Replace hardlinked build tools with copies. dyld can resolve them to the
+# package cache, where their libraries (libtapi.dylib) are missing.
+# https://github.com/conda-forge/cctools-and-ld64-feedstock/pull/111
+if [[ "${build_platform}" == osx-* ]]; then
+  find "${BUILD_PREFIX}/bin" -type f -links +1 -exec sh -c 'cp -p "$1" "$1.tmp" && mv -f "$1.tmp" "$1"' _ {} \;
+fi
+
 # unset the SUBDIR variable since it changes the behavior of make here
 unset SUBDIR
 
