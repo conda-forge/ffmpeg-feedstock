@@ -11,11 +11,13 @@ cuda_version_for_ffnvcodec:
   - 12.2                       # [linux64]
   - 12.4                       # [linux64 or aarch64]
   - 12.8                       # [linux64 or aarch64]
+  - 13.3                       # [linux64 or aarch64]
   # - 11.5                       # [win]
   # - 12.0                       # [win]
   - 12.2                       # [win]
   - 12.5                       # [win]
   - 12.8                       # [win]
+  - 13.3                       # [win]
 
 ffnvcodec_headers:
   - None
@@ -24,6 +26,7 @@ ffnvcodec_headers:
   - 12.1.*                    # [linux64 or win]
   - 12.2.*                    # [linux64 or win or aarch64]
   - 13.0.*                    # [linux64 or win or aarch64]
+  - 13.1.*                    # [linux64 or win or aarch64]
 
 # Build increment of 100 is used for lgpl/gpl builds
 build_number_increment:
@@ -33,6 +36,7 @@ build_number_increment:
   - 400                        # [linux64 or win]
   - 600                        # [linux64 or win or aarch64]
   - 800                        # [linux64 or win or aarch64]
+  - 1000                       # [linux64 or win or aarch64]
 
 zip_keys:                               # [linux64 or win or aarch64]
   - - ffnvcodec_headers                 # [linux64 or win or aarch64]
